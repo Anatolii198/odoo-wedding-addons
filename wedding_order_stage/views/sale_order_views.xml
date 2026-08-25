@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Полоска "Стадия выполнения" в теле заказа (над клиентом),
+         чтобы все стадии были видны целиком -->
+    <record id="view_order_form_production_stage" model="ir.ui.view">
+        <field name="name">sale.order.form.production.stage</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//group[1]" position="before">
+                <field name="production_stage" widget="statusbar"
+                       options="{'clickable': '1'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
